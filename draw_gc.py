@@ -42,7 +42,7 @@ for filename in ('NC_013851.1_Allochromatium_vinosum_DSM_180,_complete_sequence_
                  'NC_013852.1_Allochromatium_vinosum_DSM_180_plasmid_pALVIN01,_complete_sequence_GC.txt',
                  'NC_013862.1_Allochromatium_vinosum_DSM_180_plasmid_pALVIN02,_complete_sequence_GC.txt'):
     positions, gc_values = read_gc_table(filename)
-    data[filename] = {'positions': positions, 'gc_values': gc_values}
+    data[filename.replace('.txt', '')] = {'positions': positions, 'gc_values': gc_values}
 
 all_gc_values = [gc for replicon in data.values() for gc in replicon['gc_values']]
 gc_min = min(all_gc_values)
