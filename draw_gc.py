@@ -24,7 +24,7 @@ def draw_linear_map(positions, gc_values, output_file, y_min, y_max):
 
     ax.plot(positions, gc_values, linewidth=1)
 
-    ax.set_xlabel('Позиция (п.п.)')
+    ax.set_xlabel('Позиция (п.н.)')
     ax.set_ylabel('GC (%)')
 
     ax.set_ylim(y_min, y_max)
