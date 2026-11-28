@@ -1,4 +1,6 @@
 def count_gc(seq):
+    '''Calculate GC%.'''
+
     g = seq.count('G')
     c = seq.count('C')
     a = seq.count('A')
