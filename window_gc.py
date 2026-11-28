@@ -15,29 +15,34 @@ def count_gc(seq):
 
 
 def analyze_sequence(sequence, output_file):
-    '''Calculate GC% in sliding windows and save results as a table.'''
+    '''Calculate GC% in sliding windows for a circular sequence.'''
 
     length = len(sequence)
-    positions = list(range(0, length - window_size + 1, step))
-    final_start = length - window_size # Include the final window to cover the end of the sequence
-    if final_start not in positions and final_start >= 0:
-        positions.append(final_start)
+    results = []
+    circular_sequence = sequence + sequence[:window_size]
 
-    gc_values = []
-    middle_positions = []
+    for start in range(0, length, step):
+        window = circular_sequence[start : start + window_size]
+        gc = count_gc(window)
+        start_position = start + 1
+        end_position = start + window_size
+        middle_position = (start + window_size / 2) % length
+        if middle_position == 0:
+            middle_position = length
+        results.append((start_position, end_position, middle_position, gc))
+
+    def get_middle(row):
+        return row[2]
+
+    results.sort(key=get_middle)
 
     with open(output_file, 'w') as file:
         file.write('Start\tEnd\tMiddle\tGC_percent\n')
+        for start, end, middle, gc in results:
+            file.write(f'{start}\t{end}\t{middle:.1f}\t{gc:.2f}\n')
 
-        for start in positions:
-            window = sequence[start : start + window_size]
-            gc = count_gc(window)
-            start_position = start + 1
-            end_position = start + window_size
-            middle_position = (start_position + end_position) / 2
-            gc_values.append(gc)
-            middle_positions.append(middle_position)
-            file.write(f'{start_position}\t{end_position}\t{middle_position:.1f}\t{gc:.2f}\n')
+    middle_positions = [row[2] for row in results]
+    gc_values = [row[3] for row in results]
 
     return middle_positions, gc_values
 
